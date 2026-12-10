@@ -1,0 +1,1 @@
+import 'dotenv/config';import {prisma} from '../lib/db';import {syncParks} from '../lib/sync';syncParks().then(console.log).catch(e=>{console.error(e);process.exitCode=1}).finally(()=>prisma.$disconnect());

@@ -1,0 +1,1 @@
+import {NextRequest,NextResponse} from 'next/server';import {prisma} from '@/lib/db';import {fail} from '@/lib/api';export async function GET(_req:NextRequest,{params}:{params:Promise<{code:string}>}){const {code}=await params;const park=await prisma.park.findUnique({where:{code}});return park?NextResponse.json(park):fail('Park not found',404)}

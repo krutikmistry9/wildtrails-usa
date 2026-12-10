@@ -1,0 +1,1 @@
+import {NextResponse} from 'next/server';import {currentUserId} from '@/lib/auth';import {prisma} from '@/lib/db';export async function GET(){const id=await currentUserId();const u=id?await prisma.user.findUnique({where:{id},select:{id:true,email:true}}):null;return NextResponse.json({user:u})}

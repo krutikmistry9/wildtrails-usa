@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+datasource db {
+  provider = "postgresql"
+}
+model Park {
+  code        String @id
+  name        String
+  description String @db.Text
+  states      String
+  latitude    Float?
+  longitude   Float?
+  imageUrl    String? @db.Text
+  imageAlt    String? @db.Text
+  websiteUrl  String? @db.Text
+  designation String?
+  activities  Json?
+  updatedAt   DateTime @updatedAt
+  favorites   Favorite[]
+  tripStops   TripStop[]
+}
+model User {
+  id        String @id @default(cuid())
+  email     String @unique
+  passwordHash String
+  createdAt DateTime @default(now())
+  favorites Favorite[]
+  trips     Trip[]
+}
+model Favorite {
+  userId String
+  parkCode String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  park Park @relation(fields:[parkCode],references:[code],onDelete:Cascade)
+  @@id([userId,parkCode])
+}
+model Trip {
+  id String @id @default(cuid())
+  userId String
+  title String
+  startDate DateTime?
+  notes String? @db.Text
+  createdAt DateTime @default(now())
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  stops TripStop[]
+}
+model TripStop {
+  id String @id @default(cuid())
+  tripId String
+  parkCode String
+  position Int
+  visitDate DateTime?
+  notes String? @db.Text
+  trip Trip @relation(fields:[tripId],references:[id],onDelete:Cascade)
+  park Park @relation(fields:[parkCode],references:[code])
+  @@unique([tripId,position])
+}

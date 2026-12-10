@@ -1,0 +1,5 @@
+'use client';
+import {useEffect,useRef} from 'react';
+import maplibregl from 'maplibre-gl';
+type ParkPin={code:string;name:string;latitude:number;longitude:number;states:string};
+export default function ParkMap({parks}:{parks:ParkPin[]}){const container=useRef<HTMLDivElement>(null);useEffect(()=>{if(!container.current)return;const map=new maplibregl.Map({container:container.current,style:process.env.NEXT_PUBLIC_MAP_STYLE_URL||'https://demotiles.maplibre.org/style.json',center:[-98,39],zoom:3});map.addControl(new maplibregl.NavigationControl(),'top-right');const markers=parks.map(p=>{const el=document.createElement('button');el.className='mapMarker';el.textContent='▲';el.setAttribute('aria-label',p.name);el.addEventListener('click',()=>window.location.assign(`/parks/${encodeURIComponent(p.code)}`));return new maplibregl.Marker({element:el}).setLngLat([p.longitude,p.latitude]).setPopup(new maplibregl.Popup({offset:20}).setText(`${p.name} · ${p.states}`)).addTo(map)});return()=>{markers.forEach(m=>m.remove());map.remove()}},[parks]);return <div ref={container} className="map" aria-label="Interactive map of national park locations"/>}

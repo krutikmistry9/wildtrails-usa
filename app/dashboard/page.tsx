@@ -1,0 +1,1 @@
+import {redirect} from 'next/navigation';import {currentUserId} from '@/lib/auth';import Dashboard from '@/components/Dashboard';export const dynamic='force-dynamic';export const metadata={title:'My trips | WildTrails USA'};export default async function Page(){if(!await currentUserId())redirect('/account');return <main className="content"><Dashboard/></main>}
